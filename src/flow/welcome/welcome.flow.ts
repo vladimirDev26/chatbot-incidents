@@ -6,7 +6,6 @@ import { formatFullName } from '~/utils/format-message'
 import { dniFlow } from '~/flow/authentication/dni.flow'
 import { mainMenuFlow } from '~/flow/main-menu/main-menu.flow'
 import {
-    WELCOME_ALREADY_AUTHENTICATED,
     WELCOME_RETURNING_USER,
 } from '~/flow/welcome/welcome.messages'
 
@@ -15,7 +14,7 @@ export const welcomeFlow = addKeyword(EVENTS.WELCOME)
         const user = await guardAuthenticated(state)
 
         if (user) {
-            await flowDynamic(WELCOME_ALREADY_AUTHENTICATED)
+            await flowDynamic(WELCOME_RETURNING_USER(formatFullName(user)))
             return gotoFlow(mainMenuFlow)
         }
 

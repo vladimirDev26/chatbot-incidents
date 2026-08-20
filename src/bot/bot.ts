@@ -7,7 +7,11 @@ import { dniFlow } from '~/flow/authentication/dni.flow'
 import { mainMenuFlow } from '~/flow/main-menu/main-menu.flow'
 import { incidentFlow } from '~/flow/incidents/incident.flow'
 import { createIncidentFlow } from '~/flow/incidents/create-incident.flow'
-import { incidentStatusFlow } from '~/flow/incidents/incident-status.flow'
+import {
+    incidentStatusFlow,
+    paginatedListFlow,
+    listNavFlow,
+} from '~/flow/incidents/incident-status.flow'
 import { ticketFlow } from '~/flow/incidents/ticket.flow'
 import { conformityFlow } from '~/flow/incidents/conformity.flow'
 import type { MemoryDB, ProviderClass } from '@builderbot/bot'
@@ -31,6 +35,8 @@ export const initBot = async (): Promise<BotInstance> => {
         mainMenuFlow,
         createIncidentFlow,
         incidentStatusFlow,
+        paginatedListFlow,
+        listNavFlow,
         ticketFlow,
         incidentFlow,
         conformityFlow,

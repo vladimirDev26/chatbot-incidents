@@ -134,7 +134,14 @@ export const incidentsApi = {
             `/tickets?id_usuario=${idUsuario}&pageSize=100`,
             { token },
         )
-        return (res.items ?? []).map(toIncidentSummary)
+        const seen = new Set<number>()
+        return (res.items ?? [])
+            .filter((item) => {
+                if (seen.has(item.id_ticket)) return false
+                seen.add(item.id_ticket)
+                return true
+            })
+            .map(toIncidentSummary)
     },
 
     async conformidad(

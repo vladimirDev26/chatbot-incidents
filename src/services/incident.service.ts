@@ -87,6 +87,47 @@ export const incidentService = {
         }
     },
 
+    async listByPage(
+        token: string,
+        idUsuario: number,
+        filter: 'pendientes' | 'resueltos' | 'cerrados' | 'todas',
+        viewPage: number,
+    ): Promise<{
+        items: IncidentSummary[]
+        hasMore: boolean
+        viewPage: number
+        total: number
+    }> {
+        const LIMIT = 5
+        const matches = (t: IncidentSummary): boolean => {
+            const e = t.estado.trim().toLowerCase()
+            switch (filter) {
+                case 'pendientes':
+                    return e.includes('asignado') || e.includes('proceso')
+                case 'resueltos':
+                    return e.includes('resuelto')
+                case 'cerrados':
+                    return e.includes('cerrado')
+                default:
+                    return true
+            }
+        }
+
+        const all = await this.listByUser(token, idUsuario)
+        const seen = new Set<number>()
+        const clean = all.filter((t) => {
+            if (seen.has(t.id_ticket)) return false
+            seen.add(t.id_ticket)
+            return true
+        })
+        const filtered = clean.filter(matches)
+        const total = filtered.length
+        const start = (viewPage - 1) * LIMIT
+        const items = filtered.slice(start, start + LIMIT)
+        const hasMore = start + LIMIT < total
+        return { items, hasMore, viewPage, total }
+    },
+
     async darConformidad(
         token: string,
         idTicket: number,
